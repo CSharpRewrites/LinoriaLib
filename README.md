@@ -6,12 +6,45 @@ Professional C# rewrite of the popular Roblox UI library **LinoriaLib** (origina
 
 ```
 LinoriaLibCSharp/
-├── src/
-│   ├── LinoriaLib/           # Core library (Library.cs + supporting types)
-│   ├── LinoriaLib.Addons/    # ThemeManager + SaveManager
-│   └── LinoriaLib.Example/   # Usage example mirroring the original Example.lua
+├── LinoriaLib.sln                          # Solution file
+├── README.md
 ├── docs/
-└── LinoriaLib.sln
+│   └── PORTING_NOTES.md
+└── src/
+    ├── LinoriaLib/                         # Core library
+    │   ├── LinoriaLib.csproj
+    │   ├── Library.cs
+    │   ├── Core/
+    │   │   ├── Colors.cs
+    │   │   └── Options.cs
+    │   └── UI/
+    │       └── Window.cs
+    │
+    ├── LinoriaLib.Addons/                  # ThemeManager + SaveManager
+    │   ├── LinoriaLib.Addons.csproj
+    │   ├── ThemeManager.cs
+    │   └── SaveManager.cs
+    │
+    └── LinoriaLib.Example/                 # Demo / usage example
+        ├── LinoriaLib.Example.csproj
+        └── Program.cs
+```
+
+## How to Build & Run
+1. Restore + Build the entire solution
+From the repository root (LinoriaLibCSharp/):
+
+```bash
+dotnet restore
+dotnet build
+```
+or
+```bash
+dotnet build LinoriaLib.sln
+```
+Then run:
+```bash
+dotnet run --project src/LinoriaLib.Example/LinoriaLib.Example.csproj
 ```
 
 ## Design Notes
